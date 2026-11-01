@@ -1,8 +1,10 @@
 package com.example.gui;
-
+//Cruz Martin Jorge
 import javax.swing.JButton;
 import javax.swing.JFrame;
+import javax.swing.JLabel;
 import javax.swing.JPanel;
+import javax.swing.SwingConstants;
 import javax.swing.SwingUtilities;
 
 import java.awt.BorderLayout;
@@ -22,15 +24,20 @@ public class MainFrame extends JFrame {
         setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
         setLocationRelativeTo(null);
         setLayout(new BorderLayout());
+        
     }
 
     private void inicializadorComponentes() {
         panelBotones = new JPanel(new GridLayout(0, 2, 10, 10));
+        JLabel lblFirma = new JLabel("Cruz Martin Jorge", SwingConstants.CENTER);
+        add(lblFirma, BorderLayout.SOUTH);
         add(panelBotones, BorderLayout.CENTER);
+        
         construirModuloClub();
         construirModuloActividad();
         construirModuloInscripcion();
         construirModuloSistema();
+
         
 
     }
@@ -72,6 +79,7 @@ public class MainFrame extends JFrame {
     private void construirModuloSistema() {
         JButton btnSalir = new JButton("Salir");
         panelBotones.add(btnSalir);
+        
         btnSalir.addActionListener(e-> salir());
     }
     private void salir(){

@@ -1,10 +1,12 @@
 package com.example.gui;
-
+//Cruz Martin Jorge
 import javax.swing.JButton;
 import javax.swing.JFrame;
+import javax.swing.JLabel;
 import javax.swing.JPanel;
 import javax.swing.JScrollPane;
 import javax.swing.JTable;
+import javax.swing.SwingConstants;
 import javax.swing.table.DefaultTableModel;
 import java.awt.BorderLayout;
 import com.example.DAO.InscripcionDAO;
@@ -54,6 +56,8 @@ public class AdministradorInscripcionFrame extends JFrame{
         panelBotones.add(btnBorrar);
         panelBotones.add(btnVolver);
         add(panelPrincipal, BorderLayout.CENTER);
+        JLabel lblFirma = new JLabel("Cruz Martin Jorge", SwingConstants.CENTER);
+        add(lblFirma, BorderLayout.SOUTH);
        
         btnVolver.addActionListener(e -> {volver();});
 

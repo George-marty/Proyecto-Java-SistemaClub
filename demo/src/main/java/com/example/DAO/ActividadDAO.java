@@ -1,5 +1,5 @@
 package com.example.DAO;
-
+//Cruz Martin Jorge
 import java.util.ArrayList;
 
 import com.example.control.ConectarBase;
@@ -34,7 +34,7 @@ public class ActividadDAO {
     }
 
     public boolean modificarActividad(Actividad actividad){
-        String sql = "UPDATE actividad set nombre = ?, cupo = ?, disponible = ?, fechaInicio = ?WHERE idActividad = ? ";
+        String sql = "UPDATE actividad set nombre = ?, cupo = ?, disponible = ?, fechaInicio = ? WHERE idActividad = ? ";
         try (var conexion = new ConectarBase().conectar();
         var preparedStatement = conexion.prepareStatement(sql)){
             preparedStatement.setString(1, actividad.getNombre());
@@ -42,7 +42,7 @@ public class ActividadDAO {
             preparedStatement.setBoolean(3, actividad.isDisponible());
             preparedStatement.setDate(4, java.sql.Date.valueOf(actividad.getFechaInicio()));
             
-            preparedStatement.setInt(6, actividad.getIdActividad());
+            preparedStatement.setInt(5, actividad.getIdActividad());
             int affectedRows = preparedStatement.executeUpdate();
             return  affectedRows > 0;
         } catch (Exception e) {

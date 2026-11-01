@@ -1,7 +1,8 @@
 package com.example.gui;
-
+//Cruz Martin Jorge
 import java.time.LocalDate;
 import java.time.format.DateTimeFormatter;
+import java.time.format.DateTimeParseException;
 
 import javax.swing.JButton;
 import javax.swing.JComboBox;
@@ -10,10 +11,12 @@ import javax.swing.JLabel;
 import javax.swing.JOptionPane;
 import javax.swing.JPanel;
 import javax.swing.JTextField;
+import javax.swing.SwingConstants;
 
 import com.example.Main;
 import com.example.DAO.ActividadDAO;
 import com.example.modelo.Actividad;
+import com.example.servicio.impl.ActividadServicioImpl;
 
 import java.awt.BorderLayout;
 import java.awt.GridLayout;
@@ -76,6 +79,8 @@ public class ModificarActividadFrame extends JFrame {
         JPanel panelPrincipal = new JPanel(new BorderLayout());
         panelPrincipal.add(panelFormulario, BorderLayout.CENTER);
         panelPrincipal.add(panelBotones, BorderLayout.SOUTH);
+        JLabel lblFirma = new JLabel("Cruz Martin Jorge", SwingConstants.CENTER);
+        add(lblFirma, BorderLayout.SOUTH);
         add(panelPrincipal);
 
         btnActualizar.addActionListener(e -> actualizarActividad());
@@ -83,24 +88,40 @@ public class ModificarActividadFrame extends JFrame {
     }
 
     private void actualizarActividad() {
-        if (cmbIdActividad.getSelectedItem() == null || txtNombre.getText().trim().isEmpty() || txtCupos.getText().trim().isEmpty() || txtFechaInicio.getText().trim().isEmpty()) {
+        // 1. Validación unificada de campos vacíos o nulos al inicio
+        if (cmbIdActividad.getSelectedItem() == null || 
+            txtNombre.getText().trim().isEmpty() || 
+            txtCupos.getText().trim().isEmpty() || 
+            txtFechaInicio.getText().trim().isEmpty()) {
             JOptionPane.showMessageDialog(this, "Complete todos los campos y seleccione un ID", "Error", JOptionPane.ERROR_MESSAGE);
             return;
         }
 
         try {
+            // 2. Extracción de datos de la interfaz
             Actividad actividadSeleccionada = (Actividad) cmbIdActividad.getSelectedItem();
             int idActividad = actividadSeleccionada.getIdActividad();
+            
             String nombre = txtNombre.getText().trim();
-            int cupos = Integer.parseInt(txtCupos.getText().trim());
+            String cuposTexto = txtCupos.getText().trim();
             String fechaInicio = txtFechaInicio.getText().trim();
             String seleccion = (String) cmbDisponible.getSelectedItem();
+            
+            // 3. Validación de negocio usando el servicio (mismo patrón que en guardar)
+            ActividadServicioImpl servicios = new ActividadServicioImpl();
+            servicios.validarActividad(nombre, cuposTexto); // Valida texto antes de convertir
+            
+            // 4. Conversiones de tipos y parseos
+            int cupos = Integer.parseInt(cuposTexto);
             boolean disponible = seleccion.equals("Disponible");
+            
             final DateTimeFormatter FORMATTER = DateTimeFormatter.ofPattern("dd/MM/yyyy");
             LocalDate fechaIni = LocalDate.parse(fechaInicio, FORMATTER);
 
+            // 5. Creación del objeto actualizado
             Actividad actividadModificada = new Actividad(idActividad, nombre, cupos, disponible, fechaIni);
 
+            // 6. Ejecución en la BD a través del DAO
             ActividadDAO actividadDAO = new ActividadDAO();
             boolean modificado = actividadDAO.modificarActividad(actividadModificada);
 
@@ -112,10 +133,17 @@ public class ModificarActividadFrame extends JFrame {
                 JOptionPane.showMessageDialog(this, "No se pudo modificar. Verifique el ID.", "Error", JOptionPane.ERROR_MESSAGE);
             }
 
-        } catch (NumberFormatException e) {
-            JOptionPane.showMessageDialog(this, "El campo cupos debe ser un número entero válido", "Error", JOptionPane.ERROR_MESSAGE);
-        } catch (Exception e) {
+        } catch (IllegalArgumentException e) {
+            // Captura los errores personalizados de validación de negocio del servicio
+            JOptionPane.showMessageDialog(this, e.getMessage(), "Error", JOptionPane.ERROR_MESSAGE);
+            return;
+        } catch (DateTimeParseException e) {
+            // Manejo específico para errores en el formato de la fecha
             JOptionPane.showMessageDialog(this, "La fecha ingresada no es válida (Formato requerido: dd/MM/yyyy)", "Error", JOptionPane.ERROR_MESSAGE);
+            return;
+        } catch (Exception e) {
+            // Manejo de errores imprevistos generales
+            JOptionPane.showMessageDialog(this, "Ocurrió un error al intentar modificar la actividad", "Error", JOptionPane.ERROR_MESSAGE);
             e.printStackTrace();
         }
     }

@@ -1,5 +1,5 @@
 package com.example.gui;
-
+//Cruz Martin Jorge
 import javax.swing.JFrame;
 import java.awt.BorderLayout;
 import java.awt.GridLayout;
@@ -54,7 +54,8 @@ public class BorrarActividadFrame extends  JFrame{
 
         panelPrincipal.add(panelFormulario, BorderLayout.CENTER);
         panelPrincipal.add(panelBotones, BorderLayout.SOUTH);
-
+        JLabel lblFirma = new JLabel("Cruz Martin Jorge", SwingConstants.CENTER);
+        add(lblFirma, BorderLayout.SOUTH);
         add(panelPrincipal);
 
         btnBorrar.addActionListener(e -> { borrarActividad(); });

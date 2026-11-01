@@ -1,5 +1,5 @@
 package com.example.control;
-
+//Cruz Martin Jorge
 public class Configuracion {
     static final String BBDD_DRIVER = "jdbc:mysql";
     static final String BBDD_IP = "localhost";

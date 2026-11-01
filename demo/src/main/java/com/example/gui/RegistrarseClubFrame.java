@@ -1,5 +1,5 @@
 package com.example.gui;
-
+//Cruz Martin Jorge
 import javax.swing.JButton;
 import javax.swing.JComboBox;
 import javax.swing.JFrame;
@@ -57,13 +57,14 @@ public class RegistrarseClubFrame extends JFrame {
         cmbActivo = new JComboBox<>(new String[] { "Activo", "No Activo" });
         panelFormulario.add(cmbActivo);
 
-        panelFormulario.add(new JLabel("Fecha Fundacion", SwingConstants.CENTER));
+        panelFormulario.add(new JLabel("Fecha Fundacion (dd/MM/yyyy)", SwingConstants.CENTER));
         txtFechaFundacion = new JTextField();
         panelFormulario.add(txtFechaFundacion);
 
         btnVolver = new JButton("Volver");
         btnGuardar = new JButton("Guardar");
-        panelFormulario.add(new JLabel("Cruz Martin", SwingConstants.HORIZONTAL));
+        JLabel lblFirma = new JLabel("Cruz Martin Jorge", SwingConstants.CENTER);
+        add(lblFirma, BorderLayout.SOUTH);
 
         JPanel panelBotones = new JPanel();
         panelBotones.add(btnGuardar);
@@ -104,8 +105,8 @@ public class RegistrarseClubFrame extends JFrame {
 
             int socios = Integer.parseInt(sociosTexto); // 2. recién ahora convertir
             boolean activo = seleccion.equals("Activo");
-            DateTimeFormatter formatter = DateTimeFormatter.ofPattern("dd/MM/yyyy");
-            LocalDate fechaFun = LocalDate.parse(fechaFundacion, formatter);
+            DateTimeFormatter FORMATTER = DateTimeFormatter.ofPattern("dd/MM/yyyy");
+            LocalDate fechaFun = LocalDate.parse(fechaFundacion, FORMATTER);
 
             Club club = new Club(0, nombre, socios, activo, fechaFun);
             servicios.guardarClub(club, Main.listaClub);
@@ -116,9 +117,12 @@ public class RegistrarseClubFrame extends JFrame {
         } catch (IllegalArgumentException e) {
             JOptionPane.showMessageDialog(this, e.getMessage(), "Error", JOptionPane.ERROR_MESSAGE);
         } catch (DateTimeParseException e) {
-            JOptionPane.showMessageDialog(this,
-                    "La fecha ingresada no es válida (Formato requerido: dd/MM/yyyy)",
-                    "Error", JOptionPane.ERROR_MESSAGE);
+            JOptionPane.showMessageDialog(this,"La fecha ingresada no es válida (Formato requerido: dd/MM/yyyy)","Error", JOptionPane.ERROR_MESSAGE);
+        }
+        catch (Exception e) {
+            // Manejo de errores imprevistos (base de datos, conexiones, etc.)
+            JOptionPane.showMessageDialog(this, "Ocurrió un error al intentar registrar el club", "Error", JOptionPane.ERROR_MESSAGE);
+            e.printStackTrace();
         }
     }
 

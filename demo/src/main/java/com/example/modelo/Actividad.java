@@ -1,7 +1,5 @@
 package com.example.modelo;
-/*
-Actividad con al menos los siguientes atributos: nombre (String), cupo (int), disponible (boolean),
-fechaInicio (LocalDate) */
+//Cruz Martin Jorge
 
 import java.time.LocalDate;
 

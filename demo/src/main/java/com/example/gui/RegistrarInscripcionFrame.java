@@ -1,5 +1,5 @@
 package com.example.gui;
-
+//Cruz Martin Jorge
 import javax.swing.JButton;
 import javax.swing.JComboBox;
 import javax.swing.JFrame;
@@ -67,7 +67,8 @@ public class RegistrarInscripcionFrame extends JFrame {
 
         panelPrincipal.add(panelFormulario, BorderLayout.CENTER);
         panelPrincipal.add(panelBotones, BorderLayout.SOUTH);
-
+        JLabel lblFirma = new JLabel("Cruz Martin Jorge", SwingConstants.CENTER);
+        add(lblFirma, BorderLayout.SOUTH);
         add(panelPrincipal);
 
         btnGuardar.addActionListener(e -> guardar());
@@ -91,29 +92,34 @@ public class RegistrarInscripcionFrame extends JFrame {
 
     
     private void guardar() {
-        if (txtPrecio.getText().trim().isEmpty() || cmbIdClub.getSelectedItem() == null
-                || cmbIdActividad.getSelectedItem() == null) {
-            JOptionPane.showMessageDialog(this, "Complete todos los campos y seleccione las opciones", "Error",
-                    JOptionPane.ERROR_MESSAGE);
+        if (txtPrecio.getText().trim().isEmpty() || cmbIdClub.getSelectedItem() == null || cmbIdActividad.getSelectedItem() == null) {
+            JOptionPane.showMessageDialog(this, "Complete todos los campos y seleccione las opciones", "Error", JOptionPane.ERROR_MESSAGE);
             return;
         }
 
-        int precio;
         try {
-            precio = Integer.parseInt(txtPrecio.getText().trim());
-        } catch (NumberFormatException e) {
-            JOptionPane.showMessageDialog(this, "El precio debe ser un número válido", "Error",
-                    JOptionPane.ERROR_MESSAGE);
+            String precioTexto = txtPrecio.getText().trim();
+            
+            Club clubSeleccionado = (Club) cmbIdClub.getSelectedItem();
+            Actividad actividadSeleccionada = (Actividad) cmbIdActividad.getSelectedItem();
+            
+            InscripcionServicioImpl servicios = new InscripcionServicioImpl();
+            servicios.validarInscripcion(precioTexto);
+            
+            int precio = Integer.parseInt(precioTexto);
+            Inscripcion inscripcion = new Inscripcion(0, clubSeleccionado, actividadSeleccionada, precio);
+            servicios.guardarInscripcion(inscripcion, Main.listaInscripcion);
+            
+            JOptionPane.showMessageDialog(this, "Inscripción guardada correctamente");
+            limpiarFormulario();
+        
+        
+        } catch (IllegalArgumentException e) {
+            JOptionPane.showMessageDialog(this, e.getMessage(), "Error", JOptionPane.ERROR_MESSAGE);
             return;
         }
 
-        Club clubSeleccionado = (Club) cmbIdClub.getSelectedItem();
-        Actividad actividadSeleccionada = (Actividad) cmbIdActividad.getSelectedItem();
-        Inscripcion inscripcion = new Inscripcion(0, clubSeleccionado, actividadSeleccionada, precio);
-        InscripcionServicioImpl inscripcionServicioImpl = new InscripcionServicioImpl();
-        inscripcionServicioImpl.guardarInscripcion(inscripcion, Main.listaInscripcion);
-        JOptionPane.showMessageDialog(this, "Inscripción guardada correctamente");
-        limpiarFormulario();
+        
     }
 
     private void limpiarFormulario() {

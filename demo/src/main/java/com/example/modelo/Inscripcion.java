@@ -1,21 +1,21 @@
 package com.example.modelo;
-
+//Cruz Martin Jorge
 public class Inscripcion{
     private int idInscripcion;
     private Club club;
-    private Actividad Actividad;
+    private Actividad actividad;
     private int precios;
     public Inscripcion() {
     }
-    public Inscripcion(Club club, com.example.modelo.Actividad actividad, int precios) {
+    public Inscripcion(Club club, Actividad actividad, int precios) {
         this.club = club;
-        this.Actividad = actividad;
+        this.actividad = actividad;
         this.precios = precios;
     }
-    public Inscripcion(int idInscripcion, Club club, com.example.modelo.Actividad actividad, int precios) {
+    public Inscripcion(int idInscripcion, Club club, Actividad actividad, int precios) {
         this.idInscripcion = idInscripcion;
         this.club = club;
-        Actividad = actividad;
+        this.actividad = actividad;
         this.precios = precios;
     }
     public int getIdInscripcion() {
@@ -31,10 +31,10 @@ public class Inscripcion{
         this.club = club;
     }
     public Actividad getActividad() {
-        return Actividad;
+        return actividad;
     }
     public void setActividad(Actividad actividad) {
-        Actividad = actividad;
+        this.actividad = actividad;
     }
     public int getPrecios() {
         return precios;
@@ -44,7 +44,7 @@ public class Inscripcion{
     }
     @Override
     public String toString() {
-        return this.idInscripcion+"-"+this.club.getNombre()+"-"+this.Actividad.getNombre();
+        return this.idInscripcion+"-"+this.club.getNombre()+"-"+this.actividad.getNombre();
     }
 
     

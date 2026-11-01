@@ -1,5 +1,5 @@
 package com.example.gui;
-
+//Cruz Martin Jorge
 import java.awt.BorderLayout;
 import java.awt.GridLayout;
 import javax.swing.JButton;
@@ -45,6 +45,11 @@ public class LoginFrame extends JFrame {
         panel.add(btnIngresar);
 
         add(panel, BorderLayout.CENTER);
+        
+        JLabel lblFirma = new JLabel("Cruz Martin Jorge", SwingConstants.CENTER);
+        add(lblFirma, BorderLayout.SOUTH);
+
+
 
         btnIngresar.addActionListener(e -> {
             ingresarUsuario();

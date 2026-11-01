@@ -1,5 +1,5 @@
 package com.example.gui;
-
+//Cruz Martin Jorge
 import javax.swing.JButton;
 import javax.swing.JComboBox;
 import javax.swing.JFrame;
@@ -7,12 +7,14 @@ import javax.swing.JLabel;
 import javax.swing.JOptionPane;
 import javax.swing.JPanel;
 import javax.swing.JTextField;
+import javax.swing.SwingConstants;
 
 import com.example.Main;
 import com.example.DAO.InscripcionDAO;
 import com.example.modelo.Actividad;
 import com.example.modelo.Club;
 import com.example.modelo.Inscripcion;
+import com.example.servicio.impl.InscripcionServicioImpl;
 
 import java.awt.BorderLayout;
 import java.awt.GridLayout;
@@ -77,7 +79,8 @@ public class ModificarInscripcionFrame extends JFrame {
         panelPrincipal.add(panelFormulario, BorderLayout.CENTER);
         panelPrincipal.add(panelBotones, BorderLayout.SOUTH);
         add(panelPrincipal);
-
+        JLabel lblFirma = new JLabel("Cruz Martin Jorge", SwingConstants.CENTER);
+        add(lblFirma, BorderLayout.SOUTH);
         cmbIdInscripcion.addActionListener(e -> autocompletarDatos());
 
         btnActualizar.addActionListener(e -> actualizarInscripcion());
@@ -115,62 +118,53 @@ public class ModificarInscripcionFrame extends JFrame {
     }
 
     private void actualizarInscripcion() {
-        if (txtPrecio.getText().trim().isEmpty()) {
-            JOptionPane.showMessageDialog(this, "Complete el campo de precio.", "Error", JOptionPane.ERROR_MESSAGE);
+        // 1. Validación unificada de campos vacíos o nulos al inicio
+        if (txtPrecio.getText().trim().isEmpty() || cmbIdInscripcion.getSelectedItem() == null || cmbClub.getSelectedItem() == null || cmbActividad.getSelectedItem() == null) {
+            JOptionPane.showMessageDialog(this, "Complete todos los campos y seleccione las opciones válidas", "Error", JOptionPane.ERROR_MESSAGE);
             return;
         }
 
-        int idInscripcion;
-        int nuevoPrecio;
-        Club clubSeleccionado;
-        Actividad actividadSeleccionada;
-
         try {
+            String precioTexto = txtPrecio.getText().trim();
 
+            // 2. Extracción de los elementos seleccionados
             Inscripcion inscripcionSel = (Inscripcion) cmbIdInscripcion.getSelectedItem();
-            if (inscripcionSel == null) {
-                JOptionPane.showMessageDialog(this, "Seleccione una inscripción válida.", "Error",
-                        JOptionPane.ERROR_MESSAGE);
-                return;
-            }
-            idInscripcion = inscripcionSel.getIdInscripcion();
+            int idInscripcion = inscripcionSel.getIdInscripcion();
 
-            clubSeleccionado = (Club) cmbClub.getSelectedItem();
-            actividadSeleccionada = (Actividad) cmbActividad.getSelectedItem();
+            Club clubSeleccionado = (Club) cmbClub.getSelectedItem();
+            Actividad actividadSeleccionada = (Actividad) cmbActividad.getSelectedItem();
 
-            if (clubSeleccionado == null || actividadSeleccionada == null) {
-                JOptionPane.showMessageDialog(this, "Debe seleccionar un club y una actividad válidos.", "Error",
-                        JOptionPane.ERROR_MESSAGE);
-                return;
-            }
+            // 3. Validación de negocio usando el servicio (mismo patrón que en guardar)
+            InscripcionServicioImpl servicios = new InscripcionServicioImpl();
+            servicios.validarInscripcion(precioTexto);
 
-            nuevoPrecio = Integer.parseInt(txtPrecio.getText().trim());
+            int nuevoPrecio = Integer.parseInt(precioTexto);
 
-        } catch (Exception ex) {
-            JOptionPane.showMessageDialog(this, "Revise los datos ingresados (el precio debe ser un número entero).",
-                    "Error", JOptionPane.ERROR_MESSAGE);
-            return;
-        }
+            // 4. Creación del objeto actualizado
+            Inscripcion inscripcionActualizada = new Inscripcion();
+            inscripcionActualizada.setIdInscripcion(idInscripcion);
+            inscripcionActualizada.setClub(clubSeleccionado);
+            inscripcionActualizada.setActividad(actividadSeleccionada);
+            inscripcionActualizada.setPrecios(nuevoPrecio);
 
-        Inscripcion inscripcionActualizada = new Inscripcion();
-        inscripcionActualizada.setIdInscripcion(idInscripcion);
-        inscripcionActualizada.setClub(clubSeleccionado);
-        inscripcionActualizada.setActividad(actividadSeleccionada);
-        inscripcionActualizada.setPrecios(nuevoPrecio);
-
-        try {
+            // 5. Ejecución en la BD a través del DAO
             InscripcionDAO inscripcionDAO = new InscripcionDAO();
             boolean modificado = inscripcionDAO.modificarInscripcion(inscripcionActualizada);
 
             if (modificado) {
                 JOptionPane.showMessageDialog(this, "Inscripción modificada correctamente.");
+                // limpiarFormulario(); // Opcional si deseas limpiar los campos tras modificar
             } else {
-                JOptionPane.showMessageDialog(this, "No se pudo modificar la inscripción. Verifique los datos.",
-                        "Error", JOptionPane.ERROR_MESSAGE);
+                JOptionPane.showMessageDialog(this, "No se pudo modificar la inscripción. Verifique los datos.", "Error", JOptionPane.ERROR_MESSAGE);
             }
+
+        } catch (IllegalArgumentException e) {
+            // Manejo de errores de validación del servicio
+            JOptionPane.showMessageDialog(this, e.getMessage(), "Error", JOptionPane.ERROR_MESSAGE);
+            return;
         } catch (Exception e) {
-            JOptionPane.showMessageDialog(this, "Ocurrió un error al intentar modificar la inscripción", "Error",
-                    JOptionPane.ERROR_MESSAGE);
+            // Manejo de errores imprevistos (conexión, parsing numérico, etc.)
+            JOptionPane.showMessageDialog(this, "Ocurrió un error al intentar modificar la inscripción", "Error", JOptionPane.ERROR_MESSAGE);
             e.printStackTrace();
         }
     }

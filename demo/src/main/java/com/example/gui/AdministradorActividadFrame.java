@@ -2,9 +2,11 @@ package com.example.gui;
 //Cruz Martin Jorge
 import javax.swing.JButton;
 import javax.swing.JFrame;
+import javax.swing.JLabel;
 import javax.swing.JPanel;
 import javax.swing.JScrollPane;
 import javax.swing.JTable;
+import javax.swing.SwingConstants;
 import javax.swing.table.DefaultTableModel;
 import java.awt.BorderLayout;
 
@@ -51,6 +53,8 @@ public class AdministradorActividadFrame extends JFrame{
         panelBotones.add(btnModificar);
         panelBotones.add(btnBorrar);
         panelBotones.add(btnVolver);
+        JLabel lblFirma = new JLabel("Cruz Martin Jorge", SwingConstants.CENTER);
+        add(lblFirma, BorderLayout.SOUTH);
 
         add(panelPrincipal, BorderLayout.CENTER);
        
