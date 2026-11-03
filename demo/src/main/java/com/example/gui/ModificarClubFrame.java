@@ -45,7 +45,7 @@ public class ModificarClubFrame extends JFrame {
     private void inicializarComponentes() {
         formularioClubModificar();
     }
-
+    //Formulario de swing para ingresar datos
     private void formularioClubModificar() {
         JPanel panelFormulario = new JPanel(new GridLayout(7, 2, 10, 10));
         panelFormulario.add(new JLabel("ID del Club:"));
@@ -83,14 +83,14 @@ public class ModificarClubFrame extends JFrame {
 
         JLabel lblFirma = new JLabel("Cruz Martin Jorge", SwingConstants.CENTER);
         add(lblFirma, BorderLayout.SOUTH);
-
+        //Llamadas a los metodos
         cmbIdClub.addActionListener(e -> {rellenarModificado();});
         btnActualizar.addActionListener(e -> actualizarClub());
         btnVolver.addActionListener(e -> volver());
     }
 
     private void actualizarClub() {
-        // 1. Validación unificada de campos vacíos o nulos al inicio (incluyendo el combo de selección)
+        //Validacion de campos vacios, en caso de estar vacio los campos, se le avisara al usuario
         if (txtNombre.getText().trim().isEmpty() || 
             txtSocios.getText().trim().isEmpty() || 
             txtFechaFundacion.getText().trim().isEmpty() || 
@@ -100,7 +100,7 @@ public class ModificarClubFrame extends JFrame {
         }
 
         try {
-            // 2. Extracción de datos de la interfaz
+            
             Club clubSeleccionado = (Club) cmbIdClub.getSelectedItem();
             int idClub = clubSeleccionado.getIdClub();
 
@@ -109,20 +109,18 @@ public class ModificarClubFrame extends JFrame {
             String fechaFundacion = txtFechaFundacion.getText().trim();
             String seleccionActivo = (String) cmbActivo.getSelectedItem();
 
-            // 3. Validación de negocio usando el servicio (mismo patrón que en guardarClub)
+            //Validacion por expreciones regulares, para nombre y socio
             ClubServicioImpl servicios = new ClubServicioImpl();
             servicios.validarClub(nombre, sociosTexto);
 
-            // 4. Conversiones de tipos una vez superadas las validaciones
             int socios = Integer.parseInt(sociosTexto);
             boolean activo = seleccionActivo.equals("Activo");
             DateTimeFormatter formatter = DateTimeFormatter.ofPattern("dd/MM/yyyy");
             LocalDate fechaFun = LocalDate.parse(fechaFundacion, formatter);
 
-            // 5. Creación del objeto actualizado
             Club club = new Club(idClub, nombre, socios, activo, fechaFun);
 
-            // 6. Ejecución en la BD a través del DAO
+            
             ClubDAO clubDAO = new ClubDAO();
             boolean modificado = clubDAO.modificarClub(club);
 
@@ -132,13 +130,12 @@ public class ModificarClubFrame extends JFrame {
             } else {
                 JOptionPane.showMessageDialog(this, "No se pudo modificar. Verifique el ID.", "Error", JOptionPane.ERROR_MESSAGE);
             }
-
+            //Manejos de excepciones
         } catch (IllegalArgumentException e) {
-            // Captura los errores de negocio personalizados del servicio (ej. cantidad de socios negativa, nombre vacío, etc.)
+            
             JOptionPane.showMessageDialog(this, e.getMessage(), "Error", JOptionPane.ERROR_MESSAGE);
             return;
         } catch (DateTimeParseException e) {
-            // Manejo específico para errores en el formato de la fecha
             JOptionPane.showMessageDialog(this, "La fecha ingresada no es válida (Formato requerido: dd/MM/yyyy)", "Error", JOptionPane.ERROR_MESSAGE);
             return;
         } catch (Exception e) {
@@ -147,7 +144,7 @@ public class ModificarClubFrame extends JFrame {
             e.printStackTrace();
         }
     }
-
+    //Carga combobox para id de club
     private void cargarIdsClubes() {
         cmbIdClub.removeAllItems();
         for (Club club : Main.listaClub) {
@@ -155,7 +152,7 @@ public class ModificarClubFrame extends JFrame {
         }
 
     }
-
+    //Metodo para autollenar id seleccionado para una accesibilidad al modificar 
     private void rellenarModificado() {
         Club clubSeleccionado = (Club) cmbIdClub.getSelectedItem();
         if (clubSeleccionado == null) {

@@ -16,6 +16,7 @@ import javax.swing.SwingConstants;
 import com.example.Main;
 import com.example.DAO.ActividadDAO;
 import com.example.modelo.Actividad;
+
 import com.example.servicio.impl.ActividadServicioImpl;
 
 import java.awt.BorderLayout;
@@ -45,7 +46,7 @@ public class ModificarActividadFrame extends JFrame {
 
     private void inicializarComponentes() {
         formularioActividadModificar();
-        cargarIdActividad();
+        
     }
     private void formularioActividadModificar(){
         JPanel panelFormulario = new JPanel(new GridLayout(6, 2, 10, 10)); // Ajustado a 6 filas según los campos
@@ -53,7 +54,7 @@ public class ModificarActividadFrame extends JFrame {
         panelFormulario.add(new JLabel("ID de la Actividad:"));
         cmbIdActividad = new JComboBox<>();
         panelFormulario.add(cmbIdActividad);
-
+        cargarIdActividad();
         panelFormulario.add(new JLabel("Nuevo nombre:"));
         txtNombre = new JTextField();
         panelFormulario.add(txtNombre);
@@ -82,7 +83,8 @@ public class ModificarActividadFrame extends JFrame {
         JLabel lblFirma = new JLabel("Cruz Martin Jorge", SwingConstants.CENTER);
         add(lblFirma, BorderLayout.SOUTH);
         add(panelPrincipal);
-
+        
+        cmbIdActividad.addActionListener(e -> {rellenarModificado();});
         btnActualizar.addActionListener(e -> actualizarActividad());
         btnVolver.addActionListener(e -> volver());
     }
@@ -160,6 +162,27 @@ public class ModificarActividadFrame extends JFrame {
         cmbIdActividad.removeAllItems();
         for (Actividad actividad : Main.listaActividad) {
             cmbIdActividad.addItem(actividad);
+        }
+    }
+
+    private void rellenarModificado() {
+        Actividad actividadSeleccionado = (Actividad) cmbIdActividad.getSelectedItem();
+        if (actividadSeleccionado == null) {
+            return;
+        }
+
+        txtNombre.setText(actividadSeleccionado.getNombre());
+        txtCupos.setText(String.valueOf(actividadSeleccionado.getCupo())); // Si socios es int
+
+        if (actividadSeleccionado.isDisponible()) {
+            cmbDisponible.setSelectedItem("Disponible");
+        } else {
+            cmbDisponible.setSelectedItem("No Disponible");
+        }
+
+        if (actividadSeleccionado.getFechaInicio() != null) {
+            java.time.format.DateTimeFormatter formatter = java.time.format.DateTimeFormatter.ofPattern("dd/MM/yyyy");
+            txtFechaInicio.setText(actividadSeleccionado.getFechaInicio().format(formatter));
         }
     }
 

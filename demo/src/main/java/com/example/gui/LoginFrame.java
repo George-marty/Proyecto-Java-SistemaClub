@@ -55,6 +55,8 @@ public class LoginFrame extends JFrame {
             ingresarUsuario();
         });
     }
+    //Permite ingresar a la aplicacion, posee un metodo de validacion para permitir un usuario ya registrado
+
     private void ingresarUsuario(){
         String usuario = txtUsuario.getText();
         String clave = new String(txtClave.getPassword());

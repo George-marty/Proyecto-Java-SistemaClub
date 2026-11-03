@@ -20,8 +20,9 @@ public class InscripcionServicioImpl implements InscripcionServicio {
     }
 
     @Override
-    public void guardarInscripcion(Inscripcion inscripcion, ArrayList<Inscripcion> listaInscripcion) {
-        int idInscripcion = new InscripcionDAO().insertarInscripcion(inscripcion);
+    public void guardarInscripcion(Inscripcion inscripcion, ArrayList<Inscripcion> listaInscripcion) throws java.sql.SQLException {
+        InscripcionDAO inscripcionDAO = new InscripcionDAO();
+        int idInscripcion = inscripcionDAO.insertarInscripcion(inscripcion);
         inscripcion.setIdInscripcion(idInscripcion);
         listaInscripcion.add(inscripcion);
     }

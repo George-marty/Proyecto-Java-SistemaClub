@@ -32,11 +32,12 @@ public class AdministradorClubFrame extends JFrame{
         setDefaultCloseOperation(JFrame.DO_NOTHING_ON_CLOSE);
         setLocationRelativeTo(null);
     }
+    //Muestra por medio de una tabla todos los datos del club junto a botones para poder interactuar en CRUD 
     private void inicializarComponentes(){
         ClubDAO clubDAO = new ClubDAO();
         String [] columnas = {"id","nombre","socios","activo","fecha_fundacion"};
         DefaultTableModel modelo = new DefaultTableModel(null,columnas);
-        
+        //Llena la tabla por medio de las filas nombradas, esto si obtiene los datos del array junto al DAO
         for (Club club : clubDAO.obtenerClub()) {
             Object[] fila = {club.getIdClub(),club.getNombre(),club.getSocios(),club.isActivo(),club.getFechaFundacion()};
             modelo.addRow(fila);

@@ -67,7 +67,7 @@ public class BorrarClubFrame extends JFrame {
         });
     }
     
-
+    //Borrado por id de club, 
     private void borrarClub() {
         Club idSeleccionado = (Club) cmbIdClub.getSelectedItem();
 
@@ -103,7 +103,7 @@ public class BorrarClubFrame extends JFrame {
             }
         }
     }
-
+    //Carga al combobox los id para una mejor accesibilidad al seleccionarlos
     private void cargarIdsClubes() {
         cmbIdClub.removeAllItems();
         for (Club club : Main.listaClub) {

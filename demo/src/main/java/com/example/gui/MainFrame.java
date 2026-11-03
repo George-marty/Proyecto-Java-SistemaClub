@@ -41,6 +41,9 @@ public class MainFrame extends JFrame {
         
 
     }
+
+    //Construye los botones para poder ingresar a los apartados de los CRUD; Club,Actividad y Inscripcion
+
     public void construirModuloClub() {
         JButton btnClubCli = new JButton("Club");
         panelBotones.add(btnClubCli);

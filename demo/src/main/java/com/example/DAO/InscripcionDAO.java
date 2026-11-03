@@ -8,7 +8,8 @@ import com.example.modelo.Club;
 import com.example.modelo.Inscripcion;
 
 public class InscripcionDAO {
-    public int insertarInscripcion(Inscripcion inscripcion) {
+    
+    public int insertarInscripcion(Inscripcion inscripcion) throws java.sql.SQLException{
         int idInscripcion = 0;
         
         String sql = "INSERT INTO inscripcion (Club_idClub,Actividad_idActividad,precios) VALUES (?,?,?)";
@@ -27,9 +28,7 @@ public class InscripcionDAO {
                     }
                 }
             }
-        } catch (Exception e) {
-            e.printStackTrace();
-        }
+        } 
         return idInscripcion;
     }
 

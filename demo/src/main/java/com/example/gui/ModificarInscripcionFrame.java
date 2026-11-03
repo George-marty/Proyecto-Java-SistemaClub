@@ -118,7 +118,6 @@ public class ModificarInscripcionFrame extends JFrame {
     }
 
     private void actualizarInscripcion() {
-        // 1. Validación unificada de campos vacíos o nulos al inicio
         if (txtPrecio.getText().trim().isEmpty() || cmbIdInscripcion.getSelectedItem() == null || cmbClub.getSelectedItem() == null || cmbActividad.getSelectedItem() == null) {
             JOptionPane.showMessageDialog(this, "Complete todos los campos y seleccione las opciones válidas", "Error", JOptionPane.ERROR_MESSAGE);
             return;
@@ -127,43 +126,36 @@ public class ModificarInscripcionFrame extends JFrame {
         try {
             String precioTexto = txtPrecio.getText().trim();
 
-            // 2. Extracción de los elementos seleccionados
             Inscripcion inscripcionSel = (Inscripcion) cmbIdInscripcion.getSelectedItem();
             int idInscripcion = inscripcionSel.getIdInscripcion();
 
             Club clubSeleccionado = (Club) cmbClub.getSelectedItem();
             Actividad actividadSeleccionada = (Actividad) cmbActividad.getSelectedItem();
 
-            // 3. Validación de negocio usando el servicio (mismo patrón que en guardar)
             InscripcionServicioImpl servicios = new InscripcionServicioImpl();
             servicios.validarInscripcion(precioTexto);
 
             int nuevoPrecio = Integer.parseInt(precioTexto);
 
-            // 4. Creación del objeto actualizado
             Inscripcion inscripcionActualizada = new Inscripcion();
             inscripcionActualizada.setIdInscripcion(idInscripcion);
             inscripcionActualizada.setClub(clubSeleccionado);
             inscripcionActualizada.setActividad(actividadSeleccionada);
             inscripcionActualizada.setPrecios(nuevoPrecio);
 
-            // 5. Ejecución en la BD a través del DAO
             InscripcionDAO inscripcionDAO = new InscripcionDAO();
             boolean modificado = inscripcionDAO.modificarInscripcion(inscripcionActualizada);
 
             if (modificado) {
                 JOptionPane.showMessageDialog(this, "Inscripción modificada correctamente.");
-                // limpiarFormulario(); // Opcional si deseas limpiar los campos tras modificar
             } else {
                 JOptionPane.showMessageDialog(this, "No se pudo modificar la inscripción. Verifique los datos.", "Error", JOptionPane.ERROR_MESSAGE);
             }
 
         } catch (IllegalArgumentException e) {
-            // Manejo de errores de validación del servicio
             JOptionPane.showMessageDialog(this, e.getMessage(), "Error", JOptionPane.ERROR_MESSAGE);
             return;
         } catch (Exception e) {
-            // Manejo de errores imprevistos (conexión, parsing numérico, etc.)
             JOptionPane.showMessageDialog(this, "Ocurrió un error al intentar modificar la inscripción", "Error", JOptionPane.ERROR_MESSAGE);
             e.printStackTrace();
         }
