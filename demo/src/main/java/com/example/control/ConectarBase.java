@@ -10,6 +10,10 @@ public class ConectarBase {
     public ConectarBase(){
         this.conexion = null;
     }
+
+    /*
+    metodo para conectar el driver de java de sql el JDBC a la base de datos
+    */
     public Connection conectar() {
         try{
             Class.forName("com.mysql.cj.jdbc.Driver");

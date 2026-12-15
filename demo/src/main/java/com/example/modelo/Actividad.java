@@ -11,12 +11,7 @@ public class Actividad {
     private LocalDate fechaInicio;
     public Actividad() {
     }
-    public Actividad(String nombre, int cupo, boolean disponible, LocalDate fechaInicio) {
-        this.nombre = nombre;
-        this.cupo = cupo;
-        this.disponible = disponible;
-        this.fechaInicio = fechaInicio;
-    }
+   
     public Actividad(int idActividad, String nombre, int cupo, boolean disponible, LocalDate fechaInicio) {
         this.idActividad = idActividad;
         this.nombre = nombre;

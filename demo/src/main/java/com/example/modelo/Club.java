@@ -10,12 +10,7 @@ public class Club {
     private LocalDate fechaFundacion;
     public Club() {
     }
-    public Club(String nombre, int socios, boolean activo, LocalDate fechaFundacion) {
-        this.nombre = nombre;
-        this.socios = socios;
-        this.activo = activo;
-        this.fechaFundacion = fechaFundacion;
-    }
+    
     public Club(int idClub, String nombre, int socios, boolean activo, LocalDate fechaFundacion) {
         this.idClub = idClub;
         this.nombre = nombre;

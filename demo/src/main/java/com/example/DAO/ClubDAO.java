@@ -6,6 +6,8 @@ import com.example.control.ConectarBase;
 import com.example.modelo.Club;
 
 public class ClubDAO {
+    
+    
     public int insertClub(Club club) {
         int id = 0;
         String sql = "INSERT INTO club (nombre,socios,activo,fechaFundacion) VALUES (?,?,?,?)";

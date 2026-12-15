@@ -7,11 +7,7 @@ public class Inscripcion{
     private int precios;
     public Inscripcion() {
     }
-    public Inscripcion(Club club, Actividad actividad, int precios) {
-        this.club = club;
-        this.actividad = actividad;
-        this.precios = precios;
-    }
+    
     public Inscripcion(int idInscripcion, Club club, Actividad actividad, int precios) {
         this.idInscripcion = idInscripcion;
         this.club = club;

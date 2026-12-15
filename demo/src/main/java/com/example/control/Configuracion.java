@@ -1,5 +1,9 @@
 package com.example.control;
 //Cruz Martin Jorge
+
+/*
+configuracion de parametros para la conexion con el servidor de sql, se usa una base de datos local
+*/
 public class Configuracion {
     static final String BBDD_DRIVER = "jdbc:mysql";
     static final String BBDD_IP = "localhost";

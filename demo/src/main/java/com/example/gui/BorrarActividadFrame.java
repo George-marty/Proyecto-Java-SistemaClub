@@ -79,7 +79,7 @@ public class BorrarActividadFrame extends  JFrame{
                 borrado = ActividadDAO.borrarActividad(idCliBorrar);
                 if (borrado) {
                 javax.swing.JOptionPane.showMessageDialog(this, "Actividad con ID " + idCliBorrar + " borrado correctamente.");
-                cmbIdActividad.removeItem(idSeleccionado); 
+                Main.listaActividad.remove(idSeleccionado);
                     } else {
                         javax.swing.JOptionPane.showMessageDialog(this, "No se pudo borrar el cliente. Verifique el ID.");
                         }

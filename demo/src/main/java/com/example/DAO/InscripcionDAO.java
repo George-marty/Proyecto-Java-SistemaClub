@@ -9,6 +9,12 @@ import com.example.modelo.Inscripcion;
 
 public class InscripcionDAO {
     
+
+
+    /**
+    Inserta una nueva inscripción en la base de datos con las claves foráneas de club y actividad y su precio. Si se inserta correctamente, recupera y
+    retorna el ID autoincremental generado.
+     */
     public int insertarInscripcion(Inscripcion inscripcion) throws java.sql.SQLException{
         int idInscripcion = 0;
         
@@ -32,6 +38,10 @@ public class InscripcionDAO {
         return idInscripcion;
     }
 
+    /**
+    Actualiza el club, la actividad y el precio de una inscripción existente filtrando por idInscripcion mediante WHERE para modificar solo ese registro.
+    Retorna true si se modificó al menos una fila.
+     */
    public boolean modificarInscripcion(Inscripcion inscripcion) {
         boolean modificado = false;
         String sql = "UPDATE inscripcion SET Club_idClub = ?, Actividad_idActividad = ?, precios = ? WHERE idInscripcion = ?";
@@ -54,6 +64,10 @@ public class InscripcionDAO {
         return modificado;
     }
 
+
+    /**
+     * Elimina la inscripción correspondiente al idInscripcion indicado usando WHERE,para evitar borrar todos los registros de la tabla. Retorna true si se eliminó.
+     */
     public boolean borrarInscripcion(int idInscripcion) {
         boolean borrado = false;
         String sql = "DELETE FROM inscripcion WHERE idInscripcion = ?";
@@ -73,6 +87,11 @@ public class InscripcionDAO {
         return borrado;
     }
 
+
+    /**
+    Consulta todas las inscripciones mediante INNER JOIN con Club y Actividad,
+    poblando cada objeto Inscripcion con sus entidades relacionadas y devolviendo la lista completa.
+     */
     public ArrayList<Inscripcion> obtenerInscripcion() {
         ArrayList<Inscripcion> listaInscripcion = new ArrayList<>();
         String sql = "SELECT i.idInscripcion,c.nombre AS nombre_club, c.activo,\r\n" + //
