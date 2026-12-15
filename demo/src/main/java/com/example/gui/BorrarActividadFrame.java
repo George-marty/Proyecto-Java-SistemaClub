@@ -81,7 +81,7 @@ public class BorrarActividadFrame extends  JFrame{
                 javax.swing.JOptionPane.showMessageDialog(this, "Actividad con ID " + idCliBorrar + " borrado correctamente.");
                 Main.listaActividad.remove(idSeleccionado);
                     } else {
-                        javax.swing.JOptionPane.showMessageDialog(this, "No se pudo borrar el cliente. Verifique el ID.");
+                        javax.swing.JOptionPane.showMessageDialog(this, "No se pudo borrar la actividad. Verifique el ID.");
                         }
                 } catch (java.sql.SQLIntegrityConstraintViolationException e) {
                 JOptionPane.showMessageDialog(this,
